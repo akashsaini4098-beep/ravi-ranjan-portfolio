@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ravi Ranjan Kumar — MBA Finance Portfolio & Career Dashboard</title>
+  <style>
+    :root {
+      --bg-primary: #0b1120;
+      --bg-secondary: #111827;
+      --bg-card: #162033;
+      --bg-card-hover: #1c2942;
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-accent: rgba(56, 189, 248, 0.4);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-gold: #f59e0b;
+      --accent-gold-soft: rgba(245, 158, 11, 0.14);
+      --accent-cyan: #38bdf8;
+      --accent-cyan-soft: rgba(56, 189, 248, 0.14);
+      --accent-emerald: #10b981;
+      --accent-emerald-soft: rgba(16, 185, 129, 0.14);
+      --shadow-lg: 0 20px 40px -15px rgba(2, 6, 23, 0.7);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: var(--bg-primary);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.08), transparent 32%),
+        radial-gradient(circle at 88% 18%, rgba(245, 158, 11, 0.07), transparent 30%);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 17, 32, 0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent-cyan), #2563eb);
+      display: grid;
+      place-items: center;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .brand span.sub {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-cyan);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.6rem 1.1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: var(--transition);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(2, 132, 199, 0.45);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.03);
+      border-color: var(--border-subtle);
+      color: var(--text-primary);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-cyan);
+      background: var(--accent-cyan-soft);
+    }
+
+    .btn-gold {
+      background: var(--accent-gold-soft);
+      border-color: rgba(245, 158, 11, 0.35);
+      color: #fbbf24;
+    }
+
+    .btn-gold:hover {
+      background: rgba(245, 158, 11, 0.24);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-lg);
+      transition: var(--transition);
+    }
+
+    .card:hover {
+      border-color: rgba(148, 163, 184, 0.26);
+    }
+
+    .hero-profile {
+      display: flex;
+      gap: 1.5rem;
+      align-items: flex-start;
+    }
+
+    .avatar-wrap {
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .avatar-circle {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      border: 3px solid var(--accent-cyan);
+      padding: 3px;
+      background: var(--bg-secondary);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 6px rgba(56, 189, 248, 0.1);
+    }
+
+    .avatar-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .avatar-initials {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--accent-cyan);
+      letter-spacing: 0.04em;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: var(--accent-emerald-soft);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      margin-bottom: 0.75rem;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 8px #10b981;
+    }
+
+    .hero-title {
+      font-size: 2.1rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 0.35rem;
+    }
+
+    .hero-role {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--accent-cyan);
+      margin-bottom: 0.75rem;
+    }
+
+    .positioning-quote {
+      font-size: 0.95rem;
+      color: #f8fafc;
+      background: rgba(15, 23, 42, 0.65);
+      border-left: 3px solid var(--accent-gold);
+      padding: 0.65rem 0.95rem;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin-bottom: 1rem;
+      font-weight: 500;
+    }
+
+    .hero-bio {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .snapshot-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .snapshot-header h2 {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .snapshot-tag {
+      font-size: 0.75rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      background: var(--accent-gold-soft);
+      color: #fbbf24;
+      font-weight: 600;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+    }
+
+    .kpi-box {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.9rem;
+    }
+
+    .kpi-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .kpi-value {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .kpi-sub {
+      font-size: 0.78rem;
+      color: var(--accent-cyan);
+      margin-top: 0.15rem;
+    }
+
+    .section {
+      margin-top: 2.25rem;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .section-subtitle {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tab-btn {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      background: var(--accent-cyan-soft);
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .skill-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.2rem;
+      transition: var(--transition);
+    }
+
+    .skill-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-accent);
+    }
+
+    .skill-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .skill-cat {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .cat-finance { background: var(--accent-gold-soft); color: #fbbf24; }
+    .cat-tools { background: var(--accent-cyan-soft); color: #38bdf8; }
+    .cat-soft { background: var(--accent-emerald-soft); color: #34d399; }
+
+    .skill-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .skill-desc {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .project-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      background: var(--accent-cyan-soft);
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      margin-bottom: 0.75rem;
+    }
+
+    .project-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+
+    .project-meta {
+      display: grid;
+      gap: 0.65rem;
+      margin: 1rem 0;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .project-meta div strong {
+      color: var(--text-primary);
+    }
+
+    .tool-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 1rem;
+    }
+
+    .tool-tag {
+      font-size: 0.76rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    .mini-sim {
+      margin-top: 1.15rem;
+      padding: 1rem;
+      border-radius: var(--radius-md);
+      background: rgba(11, 17, 32, 0.75);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .mini-sim-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .sim-select {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      padding: 0.3rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .sim-bars {
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 110px 1fr 68px;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.78rem;
+    }
+
+    .bar-track {
+      height: 8px;
+      background: rgba(148, 163, 184, 0.15);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-cyan), #3b82f6);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .dual-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 1.1rem;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 1.25rem;
+      border-left: 2px solid var(--accent-cyan);
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -6px;
+      top: 4px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+    }
+
+    .timeline-period {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      margin-bottom: 0.2rem;
+    }
+
+    .timeline-degree {
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+
+    .timeline-inst {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .activity-list {
+      list-style: none;
+      display: grid;
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+
+    .activity-list li {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      padding-left: 1.25rem;
+      position: relative;
+    }
+
+    .activity-list li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--accent-gold);
+      font-weight: 700;
+    }
+
+    .contact-card {
+      background: linear-gradient(135deg, #162033 0%, #0f172a 100%);
+      border: 1px solid var(--border-accent);
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .contact-items {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .contact-pill {
+      background: rgba(11, 17, 32, 0.75);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      transition: var(--transition);
+    }
+
+    .contact-pill:hover {
+      border-color: var(--accent-cyan);
+      transform: translateY(-2px);
+    }
+
+    .contact-pill span.lbl {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .contact-pill span.val {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      word-break: break-all;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid var(--accent-cyan);
+      padding: 0.8rem 1.2rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: var(--transition);
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media print {
+      body { background: #fff; color: #000; }
+      .topbar, .mini-sim, .filter-tabs, .hero-cta-row { display: none !important; }
+      .card { box-shadow: none; border: 1px solid #ccc; background: #fff; color: #000; }
+      .hero-bio, .skill-desc, .project-meta, .timeline-inst, .activity-list li { color: #222; }
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid, .projects-grid, .dual-grid, .contact-card {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .hero-profile {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+      .positioning-quote {
+        text-align: left;
+      }
+      .hero-cta-row {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">
+        <div class="brand-badge">RK</div>
+        <div>
+          Ravi Ranjan Kumar
+          <span class="sub">MBA Finance • LPU (2026–2028)</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#skills">Core Competencies</a>
+        <a href="#projects">Practical Projects</a>
+        <a href="#background">Education &amp; Leadership</a>
+        <a href="#contact">Recruiter Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-outline" onclick="copyContactSummary()" title="Copy recruiter quick-summary">Copy Summary</button>
+        <a href="Ravi_Ranjan_Kumar_Resume.pdf" download class="btn btn-primary">Download CV</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+
+    <section class="hero-grid" aria-label="Candidate Overview">
+      <div class="card hero-profile">
+        <div class="avatar-wrap">
+          <div class="avatar-circle">
+            <img src="profile.jpg" alt="Ravi Ranjan Kumar" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <span class="avatar-initials" style="display:none;">RK</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            Open to Financial Analyst Roles &amp; Internships
+          </div>
+          <h1 class="hero-title">Ravi Ranjan Kumar</h1>
+          <div class="hero-role">Target Role: Financial Analyst | MBA — Finance (2026–2028)</div>
+
+          <div class="positioning-quote">
+            “MBA Finance candidate turning raw numbers and accounting ledgers into clear, practical business insights.”
+          </div>
+
+          <p class="hero-bio">
+            MBA student in Finance at Lovely Professional University (Phagwara, Punjab) with a B.A. Honours background in Political Science from Patliputra University, Patna. Skilled in Microsoft Excel and Tally ERP, combining analytical rigor with strong communication, mentoring, and event coordination built through independent teaching and leadership roles.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="mailto:akashsaini4098@gmail.com" class="btn btn-primary">Schedule Interview</a>
+            <a href="https://linkedin.com/in/ravi-ranjan-kumar-aa770a2b5" target="_blank" rel="noopener noreferrer" class="btn btn-outline">LinkedIn Profile</a>
+            <a href="https://github.com/akashsaini4098-beep" target="_blank" rel="noopener noreferrer" class="btn btn-gold">GitHub Profile</a>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card" aria-label="Recruiter Quick Snapshot">
+        <div class="snapshot-header">
+          <h2>Recruiter Quick-Scan</h2>
+          <span class="snapshot-tag">LPU Campus Placement</span>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-label">Current Program</div>
+            <div class="kpi-value">MBA (Finance)</div>
+            <div class="kpi-sub">Lovely Professional University</div>
+          </div>
+
+          <div class="kpi-box">
+            <div class="kpi-label">Batch &amp; Location</div>
+            <div class="kpi-value">2026 – 2028</div>
+            <div class="kpi-sub">Phagwara, Punjab / Patna</div>
+          </div>
+
+          <div class="kpi-box">
+            <div class="kpi-label">Core Stack</div>
+            <div class="kpi-value">Excel &amp; Tally ERP</div>
+            <div class="kpi-sub">Pivot Tables, Lookups, Ledgers</div>
+          </div>
+
+          <div class="kpi-box">
+            <div class="kpi-label">Languages</div>
+            <div class="kpi-value">English &amp; Hindi</div>
+            <div class="kpi-sub">Professional &amp; Native Fluency</div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="skills" class="section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Core Competencies &amp; Analytical Toolkit</h2>
+          <p class="section-subtitle">Filter capabilities across Finance, Software Tools, and Leadership</p>
+        </div>
+
+        <div class="filter-tabs" role="tablist" aria-label="Skill Categories">
+          <button class="tab-btn active" data-filter="all">All Skills (11)</button>
+          <button class="tab-btn" data-filter="finance">Finance &amp; Analysis</button>
+          <button class="tab-btn" data-filter="tools">Tools &amp; Software</button>
+          <button class="tab-btn" data-filter="soft">Leadership &amp; Soft Skills</button>
+        </div>
+      </div>
+
+      <div class="skills-grid" id="skillsGrid"></div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Applied Finance &amp; Accounting Projects</h2>
+          <p class="section-subtitle">Hands-on execution in financial reporting, reconciliations, and spreadsheet modeling</p>
+        </div>
+      </div>
+
+      <div class="projects-grid">
+        <article class="card">
+          <span class="project-badge">PROJECT 01 • FINANCIAL ANALYTICS</span>
+          <h3 class="project-title">Interactive Financial Dashboard (MS Excel)</h3>
+          <div class="project-meta">
+            <div><strong>Objective:</strong> Consolidate raw financial figures into a structured, decision-ready reporting view.</div>
+            <div><strong>Execution:</strong> Built dynamic Pivot Tables and Lookup formulas to track key financial numbers and present structured data clearly.</div>
+            <div><strong>Outcome:</strong> Streamlined variance tracking and clear visual presentation of core financial metrics.</div>
+          </div>
+
+          <div class="tool-tags">
+            <span class="tool-tag">Microsoft Excel</span>
+            <span class="tool-tag">Pivot Tables</span>
+            <span class="tool-tag">Lookup Formulas</span>
+            <span class="tool-tag">Financial Reporting</span>
+          </div>
+
+          <div class="mini-sim">
+            <div class="mini-sim-head">
+              <span>Interactive Dashboard Preview (Sample Model View)</span>
+              <select id="simSelector" class="sim-select" aria-label="Select dashboard view">
+                <option value="revenue">View: Revenue &amp; Expense Split</option>
+                <option value="reconciliation">View: Ledger &amp; Audit Readiness</option>
+              </select>
+            </div>
+            <div class="sim-bars" id="simBars"></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="project-badge">PROJECT 02 • ACCOUNTING OPERATIONS</span>
+          <h3 class="project-title">Accounting Practice &amp; Ledger Management (Tally ERP)</h3>
+          <div class="project-meta">
+            <div><strong>Objective:</strong> Maintain accurate day-to-day bookkeeping and verify account balances.</div>
+            <div><strong>Execution:</strong> Recorded daily accounting entries, structured general ledgers, and prepared basic reconciliation statements in Tally ERP.</div>
+            <div><strong>Outcome:</strong> Developed practical command over double-entry bookkeeping, voucher recording, and account reconciliation workflows.</div>
+          </div>
+
+          <div class="tool-tags">
+            <span class="tool-tag">Tally ERP</span>
+            <span class="tool-tag">Daily Accounting Entries</span>
+            <span class="tool-tag">Ledger Management</span>
+            <span class="tool-tag">Reconciliation Statements</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="background" class="section dual-grid">
+      <div class="card">
+        <div class="section-head" style="margin-bottom: 1rem;">
+          <div>
+            <h2 class="section-title">Academic Credentials</h2>
+            <p class="section-subtitle">Management specialization backed by analytical humanities</p>
+          </div>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-period">2026 – 2028 (Pursuing)</div>
+            <div class="timeline-degree">Master of Business Administration (MBA) — Finance</div>
+            <div class="timeline-inst">Lovely Professional University (LPU), Phagwara, Punjab</div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-period">Completed</div>
+            <div class="timeline-degree">Bachelor of Arts (B.A.) — Political Science (Honours)</div>
+            <div class="timeline-inst">Patliputra University, Patna, Bihar</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-head" style="margin-bottom: 0.75rem;">
+          <div>
+            <h2 class="section-title">Experience &amp; Leadership Activities</h2>
+            <p class="section-subtitle">Independent / Freelance • Teaching &amp; Event Management</p>
+          </div>
+        </div>
+
+        <ul class="activity-list">
+          <li><strong>Mentoring &amp; Teaching:</strong> Taught and mentored students, helping them build clarity in core subjects and structured analytical thinking.</li>
+          <li><strong>End-to-End Event Management:</strong> Planned and managed educational events, coordinating with team members to ensure smooth, on-time execution.</li>
+          <li><strong>Public Speaking &amp; Team Leadership:</strong> Led student and community activities, handling stage communication and cross-team coordination.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="card contact-card">
+        <div>
+          <h2 class="section-title" style="margin-bottom: 0.4rem;">Ready for Financial Analyst Interviews</h2>
+          <p class="section-subtitle" style="margin-bottom: 1rem; color: var(--text-secondary);">
+            Available for campus placement drives, summer internships, and analytical finance roles. Reach out directly via email, phone, or LinkedIn.
+          </p>
+          <div class="hero-cta-row">
+            <button class="btn btn-primary" onclick="copyEmail()">Copy Email Address</button>
+            <button class="btn btn-outline" onclick="window.print()">Print Executive Profile</button>
+          </div>
+        </div>
+
+        <div class="contact-items">
+          <a href="mailto:akashsaini4098@gmail.com" class="contact-pill">
+            <span class="lbl">Email</span>
+            <span class="val">akashsaini4098@gmail.com</span>
+          </a>
+
+          <a href="tel:+916207033763" class="contact-pill">
+            <span class="lbl">Phone</span>
+            <span class="val">+91 6207033763</span>
+          </a>
+
+          <a href="https://linkedin.com/in/ravi-ranjan-kumar-aa770a2b5" target="_blank" rel="noopener noreferrer" class="contact-pill">
+            <span class="lbl">LinkedIn</span>
+            <span class="val">linkedin.com/in/ravi-ranjan-kumar-aa770a2b5</span>
+          </a>
+
+          <a href="https://github.com/akashsaini4098-beep" target="_blank" rel="noopener noreferrer" class="contact-pill">
+            <span class="lbl">GitHub / Location</span>
+            <span class="val">github.com/akashsaini4098-beep • Patna / LPU</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const skillsData = [
+      { name: "Financial Analysis", category: "finance", label: "Finance & Analysis", desc: "Evaluating financial statements, tracking key metrics, and translating numbers into practical business insights." },
+      { name: "Data Analysis", category: "finance", label: "Finance & Analysis", desc: "Structuring datasets, identifying patterns, and summarizing business performance clearly." },
+      { name: "Basic Accounting", category: "finance", label: "Finance & Analysis", desc: "Double-entry bookkeeping, journal entries, ledger balancing, and reconciliation fundamentals." },
+      { name: "Business Communication", category: "finance", label: "Finance & Analysis", desc: "Presenting financial findings clearly to stakeholders, peers, and leadership teams." },
+      { name: "Microsoft Excel", category: "tools", label: "Tools & Software", desc: "Pivot Tables, Lookup formulas, structured financial dashboards, and tabular data modeling." },
+      { name: "Tally ERP", category: "tools", label: "Tools & Software", desc: "Daily accounting entries, general ledger management, and basic reconciliation statements." },
+      { name: "MS Office Suite", category: "tools", label: "Tools & Software", desc: "Executive documentation, financial presentations, and structured reporting." },
+      { name: "Problem Solving", category: "soft", label: "Leadership & Soft Skills", desc: "Breaking down operational and analytical bottlenecks into clear action steps." },
+      { name: "Team Coordination", category: "soft", label: "Leadership & Soft Skills", desc: "Aligning team members across educational events and group initiatives." },
+      { name: "Event Management", category: "soft", label: "Leadership & Soft Skills", desc: "Planning schedules, managing logistics, and delivering on-time student and community events." },
+      { name: "Adaptability & Time Management", category: "soft", label: "Leadership & Soft Skills", desc: "Balancing MBA Finance coursework, analytical projects, and mentoring responsibilities." }
+    ];
+
+    const skillsGrid = document.getElementById('skillsGrid');
+    const tabButtons = document.querySelectorAll('.tab-btn');
+
+    function renderSkills(filter = 'all') {
+      const filtered = filter === 'all'
+        ? skillsData
+        : skillsData.filter(item => item.category === filter);
+
+      skillsGrid.innerHTML = filtered.map(skill => {
+        const badgeClass = skill.category === 'finance'
+          ? 'cat-finance'
+          : skill.category === 'tools'
+            ? 'cat-tools'
+            : 'cat-soft';
+
+        return `
+          <div class="skill-card">
+            <div class="skill-card-top">
+              <span class="skill-cat ${badgeClass}">${skill.label}</span>
+            </div>
+            <div class="skill-name">${skill.name}</div>
+            <p class="skill-desc">${skill.desc}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderSkills(btn.dataset.filter);
+      });
+    });
+
+    const simViews = {
+      revenue: [
+        { label: "Pivot Summary", pct: 92, tag: "Dynamic" },
+        { label: "Lookup Accuracy", pct: 96, tag: "Verified" },
+        { label: "KPI Clarity", pct: 90, tag: "Executive" }
+      ],
+      reconciliation: [
+        { label: "Daily Entries", pct: 94, tag: "Tally ERP" },
+        { label: "Ledger Mapping", pct: 88, tag: "Structured" },
+        { label: "Reconciliation", pct: 91, tag: "Balanced" }
+      ]
+    };
+
+    const simSelector = document.getElementById('simSelector');
+    const simBars = document.getElementById('simBars');
+
+    function renderSim(viewKey) {
+      const rows = simViews[viewKey] || simViews.revenue;
+      simBars.innerHTML = rows.map(r => `
+        <div class="bar-row">
+          <span>${r.label}</span>
+          <div class="bar-track"><div class="bar-fill" style="width:${r.pct}%"></div></div>
+          <span style="text-align:right; color:var(--accent-cyan); font-weight:600;">${r.tag}</span>
+        </div>
+      `).join('');
+    }
+
+    simSelector.addEventListener('change', (e) => renderSim(e.target.value));
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+
+    function copyEmail() {
+      navigator.clipboard.writeText('akashsaini4098@gmail.com');
+      showToast('Copied: akashsaini4098@gmail.com');
+    }
+
+    function copyContactSummary() {
+      const summary = [
+        "Ravi Ranjan Kumar — MBA Finance (2026–2028), Lovely Professional University",
+        "Target Role: Financial Analyst",
+        "Skills: Financial Analysis, Data Analysis, Basic Accounting, MS Excel (Pivot Tables, Lookups), Tally ERP",
+        "Contact: +91 6207033763 | akashsaini4098@gmail.com | linkedin.com/in/ravi-ranjan-kumar-aa770a2b5"
+      ].join('
+');
+      navigator.clipboard.writeText(summary);
+      showToast('Recruiter quick-summary copied to clipboard!');
+    }
+
+    renderSkills('all');
+    renderSim('revenue');
+  </script>
+</body>
+</html>
